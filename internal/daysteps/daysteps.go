@@ -19,24 +19,30 @@ const (
 func parsePackage(data string) (int, time.Duration, error) {
 	// TODO: реализовать функцию
 
-	elem := strings.Fields(data)
-
+	elem := strings.Split(data, ",")
 	if len(elem) != 2 {
 		return 0, 0, fmt.Errorf("invalid format")
 	}
 
-	countStep, err := strconv.Atoi(elem[0])
+	stepsStr := strings.TrimSpace(elem[0])
+	durationStr := strings.TrimSpace(elem[1])
+
+	countStep, err := strconv.Atoi(stepsStr)
 	if err != nil {
-		return 0, 0, fmt.Errorf("invalid weight: %v", err)
+		return 0, 0, fmt.Errorf("invalid steps: %v", err)
 	}
 
 	if countStep <= 0 {
 		return 0, 0, fmt.Errorf("invalid format")
 	}
 
-	timeStep, err := time.ParseDuration(elem[1])
+	timeStep, err := time.ParseDuration(durationStr)
 	if err != nil {
 		return 0, 0, fmt.Errorf("invalid duration: %v", err)
+	}
+
+	if timeStep <= 0 {
+		return 0, 0, fmt.Errorf("invalid duration")
 	}
 
 	return countStep, timeStep, nil
@@ -64,5 +70,5 @@ func DayActionInfo(data string, weight, height float64) string {
 		return ""
 	}
 
-	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2fкм.\nВы сожгли %.2fккал.", countStep, distanceKM, countCalories)
+	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n", countStep, distanceKM, countCalories)
 }

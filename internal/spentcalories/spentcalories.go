@@ -84,7 +84,7 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		return fmt.Sprint("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f", typeTraining, timeStep.Hours(), distanceKm, averageSpeed, calories), nil
+		return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f", typeTraining, timeStep.Hours(), distanceKm, averageSpeed, calories), nil
 	case "Бег":
 		distanceKm := distance(countStep, height)
 		averageSpeed := meanSpeed(countStep, height, timeStep)
@@ -92,7 +92,7 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		return fmt.Sprint("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f", typeTraining, timeStep.Hours(), distanceKm, averageSpeed, calories), nil
+		return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f", typeTraining, timeStep.Hours(), distanceKm, averageSpeed, calories), nil
 	default:
 		return "", fmt.Errorf("неизвестный тип тренировки")
 	}
