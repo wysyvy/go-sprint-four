@@ -19,6 +19,10 @@ const (
 func parsePackage(data string) (int, time.Duration, error) {
 	// TODO: реализовать функцию
 
+	if data == "" {
+		return 0, 0, fmt.Errorf("invalid format")
+	}
+
 	elem := strings.Split(data, ",")
 	if len(elem) != 2 {
 		return 0, 0, fmt.Errorf("invalid format")
