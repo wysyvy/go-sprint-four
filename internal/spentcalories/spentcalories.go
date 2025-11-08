@@ -19,24 +19,36 @@ const (
 
 func parseTraining(data string) (int, string, time.Duration, error) {
 	// TODO: реализовать функцию
+	if data == "" {
+		return 0, "", 0, fmt.Errorf("invalid format")
+	}
 
-	elem := strings.Fields(data)
-
+	elem := strings.Split(data, ",")
 	if len(elem) != 3 {
 		return 0, "", 0, fmt.Errorf("invalid format")
 	}
 
-	countStep, err := strconv.Atoi(elem[0])
-	if err != nil {
-		return 0, "", 0, fmt.Errorf("invalid weight: %v", err)
-	}
-
-	timeStep, err := time.ParseDuration(elem[2])
-	if err != nil {
-		return 0, "", 0, fmt.Errorf("invalid duration: %v", err)
-	}
-
+	stepsStr := strings.TrimSpace(elem[0])
 	activity := strings.TrimSpace(elem[1])
+	durationStr := strings.TrimSpace(elem[2])
+
+	countStep, err := strconv.Atoi(stepsStr)
+	if err != nil {
+		return 0, "", 0, fmt.Errorf("invalid format")
+	}
+
+	if countStep <= 0 {
+		return 0, "", 0, fmt.Errorf("invalid format")
+	}
+
+	timeStep, err := time.ParseDuration(durationStr)
+	if err != nil {
+		return 0, "", 0, fmt.Errorf("invalid format")
+	}
+
+	if timeStep <= 0 {
+		return 0, "", 0, fmt.Errorf("invalid format")
+	}
 
 	return countStep, activity, timeStep, nil
 }
@@ -84,7 +96,7 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f", typeTraining, timeStep.Hours(), distanceKm, averageSpeed, calories), nil
+		return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n", typeTraining, timeStep.Hours(), distanceKm, averageSpeed, calories), nil
 	case "Бег":
 		distanceKm := distance(countStep, height)
 		averageSpeed := meanSpeed(countStep, height, timeStep)
@@ -92,7 +104,7 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f", typeTraining, timeStep.Hours(), distanceKm, averageSpeed, calories), nil
+		return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n", typeTraining, timeStep.Hours(), distanceKm, averageSpeed, calories), nil
 	default:
 		return "", fmt.Errorf("неизвестный тип тренировки")
 	}
