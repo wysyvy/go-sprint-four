@@ -2,6 +2,7 @@ package daysteps
 
 import (
 	"fmt"
+	"log"
 	"strconv"
 	"strings"
 	"time"
@@ -18,7 +19,6 @@ const (
 
 func parsePackage(data string) (int, time.Duration, error) {
 	// TODO: реализовать функцию
-
 	if data == "" {
 		return 0, 0, fmt.Errorf("invalid format")
 	}
@@ -28,12 +28,17 @@ func parsePackage(data string) (int, time.Duration, error) {
 		return 0, 0, fmt.Errorf("invalid format")
 	}
 
-	stepsStr := strings.TrimSpace(elem[0])
-	durationStr := strings.TrimSpace(elem[1])
+	stepsStr := elem[0]
+	durationStr := elem[1]
+
+	if strings.HasPrefix(stepsStr, " ") || strings.HasSuffix(stepsStr, " ") ||
+		strings.HasPrefix(durationStr, " ") || strings.HasSuffix(durationStr, " ") {
+		return 0, 0, fmt.Errorf("invalid format")
+	}
 
 	countStep, err := strconv.Atoi(stepsStr)
 	if err != nil {
-		return 0, 0, fmt.Errorf("invalid steps: %v", err)
+		return 0, 0, fmt.Errorf("invalid format")
 	}
 
 	if countStep <= 0 {
@@ -42,14 +47,15 @@ func parsePackage(data string) (int, time.Duration, error) {
 
 	timeStep, err := time.ParseDuration(durationStr)
 	if err != nil {
-		return 0, 0, fmt.Errorf("invalid duration: %v", err)
+		return 0, 0, fmt.Errorf("invalid format")
 	}
 
 	if timeStep <= 0 {
-		return 0, 0, fmt.Errorf("invalid duration")
+		return 0, 0, fmt.Errorf("invalid format")
 	}
 
 	return countStep, timeStep, nil
+
 }
 
 func DayActionInfo(data string, weight, height float64) string {
@@ -57,7 +63,7 @@ func DayActionInfo(data string, weight, height float64) string {
 
 	countStep, timeStep, err := parsePackage(data)
 	if err != nil {
-		fmt.Println("invalid:", err)
+		log.Println("invalid:", err)
 		return ""
 	}
 
@@ -70,7 +76,7 @@ func DayActionInfo(data string, weight, height float64) string {
 
 	countCalories, err := spentcalories.WalkingSpentCalories(countStep, weight, height, timeStep)
 	if err != nil {
-		fmt.Println("invalid:", err)
+		log.Println("invalid:", err)
 		return ""
 	}
 
